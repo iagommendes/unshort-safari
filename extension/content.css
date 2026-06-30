@@ -1,0 +1,61 @@
+/*
+ * unshort-safari — content.css
+ *
+ * Injected at document_start (before first paint) so Shorts elements
+ * never flash on screen. The MutationObserver in content.js handles
+ * ancestor-walk cases that CSS :has() cannot express natively.
+ *
+ * All selectors target m.youtube.com custom elements (ytm- prefix).
+ * YouTube uses shady DOM, not true Shadow DOM, so standard selectors work.
+ */
+
+/* ── Bottom navigation bar: Shorts tab ─────────────────────────────────── */
+ytm-pivot-bar-item-renderer:has(.pivot-shorts) {
+  display: none !important;
+}
+
+/* ── Home feed: reel / shorts shelf containers ──────────────────────────── */
+ytm-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* ── Home feed / search: Shorts lockup view models ──────────────────────── */
+ytm-shorts-lockup-view-model {
+  display: none !important;
+}
+
+ytm-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
+
+/* ── Home feed: rich sections whose heading is "Shorts" ─────────────────── */
+ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) {
+  display: none !important;
+}
+
+ytm-rich-section-renderer:has(ytm-reel-shelf-renderer) {
+  display: none !important;
+}
+
+/* ── Search results: Shorts grid shelf ──────────────────────────────────── */
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model) {
+  display: none !important;
+}
+
+/* ── Channel page: "Shorts" tab ─────────────────────────────────────────── */
+yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/*
+ * Videos with a SHORTS duration badge next to a sibling container.
+ * This catches the common case in subscription and search feeds
+ * where the badge element is a sibling of the video container.
+ *
+ * The JS observer handles the :closest() ancestor-walk for cases
+ * where the badge is a descendant (not a sibling) of the container.
+ */
+ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"]
+  ~ ytm-video-with-context-renderer {
+  display: none !important;
+}

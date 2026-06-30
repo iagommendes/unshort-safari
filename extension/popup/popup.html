@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>unshort-safari</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+      </svg>
+      <h1 class="title">unshort</h1>
+    </header>
+
+    <main class="main">
+      <p class="description">Hide YouTube Shorts on m.youtube.com</p>
+
+      <label class="toggle-label" for="toggle" id="toggle-label">
+        <span class="toggle-text" id="toggle-text">Enabled</span>
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="toggle"
+            role="switch"
+            aria-labelledby="toggle-label"
+            aria-checked="true"
+          />
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </span>
+      </label>
+    </main>
+
+    <footer class="footer">
+      <a
+        class="link"
+        href="https://github.com/yourusername/unshort-safari"
+        target="_blank"
+        rel="noopener noreferrer"
+      >GitHub</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
