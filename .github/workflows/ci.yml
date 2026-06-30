@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "cursor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Typecheck & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Verify build artefacts
+        run: |
+          test -f extension/background.js || (echo "Missing extension/background.js" && exit 1)
+          test -f extension/content.js    || (echo "Missing extension/content.js"    && exit 1)
+          test -f extension/popup/popup.js || (echo "Missing extension/popup/popup.js" && exit 1)
+          echo "All build artefacts present."
+
+      - name: Upload extension artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension
+          path: extension/
+          retention-days: 7

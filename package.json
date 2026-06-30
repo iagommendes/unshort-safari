@@ -1,0 +1,19 @@
+{
+  "name": "unshort-safari",
+  "version": "1.0.0",
+  "description": "Safari Web Extension that hides YouTube Shorts from m.youtube.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "@types/webextension-polyfill": "^0.12.5",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
